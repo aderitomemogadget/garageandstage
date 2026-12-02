@@ -2,7 +2,14 @@
 	if($_GET['testar']==1)	$path=dirname( __FILE__ ).'/core_2/';
 	else 	$path=dirname( __FILE__ ).'/core/';
 	include $path.'core_files.php';
-	if(($page_locked || (defined('MODO_OFFLINE') && MODO_OFFLINE == 1)) && !$GLOBALS['admin_id'] && !$ss_token) {echo showLandingPage();die();}
+	if($page_locked || ((defined('MODO_OFFLINE') && MODO_OFFLINE == 1) && empty($GLOBALS['admin_id']) && empty($ss_token)))
+	{
+		header('HTTP/1.1 503 Service Unavailable');
+		header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+		header('Retry-After: 3600');
+		echo showLandingPage();
+		exit();
+	}
 	if(isset($_GET['error'])) {echo showLandingPage404();die();}
 
 	global $tem_produtos_visualizados, $headers_adicionais;

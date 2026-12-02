@@ -117,7 +117,7 @@
 	$SEO_DESCRIPTION='garageandstage|Encontre tudo o que necessita sem taxas adicionais nem complicações';
 
 	// DADOS PARA CONFIGURAR BACKOFFICE/SITE
-	$page_locked					= 0; // PÁGINA APENAS VISIVEL PARA ADMINISTRADORES
+	$page_locked					= 1; // 1 = SITE DESATIVADO PARA TODOS; 0 = SITE ATIVO
 	$seo 							= 1; // PARA SEO
 	$seo_novo						= 1; // PARA SEO URL NOVAS
 	$save_stats        				= 0;
